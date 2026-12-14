@@ -1,0 +1,47 @@
+name: DemoIOS
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  DemoIOS:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.example.DemoIOS
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: com.example.DemoIOS
+
+  DemoIOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: DemoIOS
+    settings:
+      base:
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/DemoIOS.app/DemoIOS"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.example.DemoIOSTests
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: com.example.DemoIOSTests
+
+schemes:
+  DemoIOS:
+    build:
+      targets:
+        DemoIOS: [run, test]
+        DemoIOSTests: [test]
+    test:
+      targets:
+        - DemoIOSTests

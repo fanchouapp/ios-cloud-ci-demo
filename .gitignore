@@ -1,0 +1,7 @@
+DemoIOS.xcodeproj/
+DerivedData/
+.build/
+*.xcuserdatad/
+.DS_Store
+
+.workbuddy/
