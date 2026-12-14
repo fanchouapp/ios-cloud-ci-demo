@@ -10,7 +10,7 @@ on:
 jobs:
   build-test:
     name: Build and test on macOS
-    runs-on: macos-latest
+    runs-on: macos-13
 
     steps:
       - name: Checkout repository
