@@ -23,9 +23,9 @@ targets:
   DemoIOSTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests]
-    dependencies:
-      - target: DemoIOS
+    sources:
+      - path: Tests
+      - path: Sources/Math.swift
     settings:
       configs:
         Debug:
