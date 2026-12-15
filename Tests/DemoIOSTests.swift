@@ -2,10 +2,10 @@ import XCTest
 
 final class DemoIOSTests: XCTestCase {
     func testAdd() {
-        XCTAssertEqual(add(2, 3), 5)
+        XCTAssertEqual(DemoIOSTests.add(2, 3), 5)
     }
 
     func testAddNegative() {
-        XCTAssertEqual(add(-2, 3), 1)
+        XCTAssertEqual(DemoIOSTests.add(-2, 3), 1)
     }
 }
