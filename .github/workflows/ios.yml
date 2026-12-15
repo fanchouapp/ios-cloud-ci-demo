@@ -32,7 +32,7 @@ jobs:
       - name: Build and run unit tests
         run: |
           # Pick a concrete iOS Simulator (generic destination cannot run tests)
-          DEST=$(xcrun simctl list devices available | grep -E 'iPhone' | grep -v 'unavailable' | head -1 | sed -E 's/^[[:space:]]*([^ ]+( [^ ]+)*) \(.*/\1/')
+          DEST=$(xcrun simctl list devices available | grep -E 'iPhone' | grep -v 'unavailable' | head -1 | sed -E 's/^[[:space:]]*//; s/ \([^)]*\).*//')
           echo "Using simulator: $DEST"
           xcodebuild \
             -project DemoIOS.xcodeproj \
