@@ -4,6 +4,7 @@ options:
   bundleIdPrefix: com.example
   deploymentTarget:
     iOS: "16.0"
+  swiftVersion: "5.0"
 
 targets:
   DemoIOS:
@@ -37,7 +38,7 @@ schemes:
   DemoIOS:
     build:
       targets:
-        DemoIOS: [build, run, test]
+        DemoIOS: [build, run]
         DemoIOSTests: [test]
     test:
       targets:
