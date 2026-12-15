@@ -27,9 +27,6 @@ targets:
     dependencies:
       - target: DemoIOS
     settings:
-      base:
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/DemoIOS.app/DemoIOS"
-        BUNDLE_LOADER: "$(TEST_HOST)"
       configs:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: com.example.DemoIOSTests
@@ -40,7 +37,7 @@ schemes:
   DemoIOS:
     build:
       targets:
-        DemoIOS: [run, test]
+        DemoIOS: [build, run, test]
         DemoIOSTests: [test]
     test:
       targets:
