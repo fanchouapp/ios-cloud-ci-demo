@@ -1,5 +1,4 @@
 import XCTest
-@testable import DemoIOS
 
 final class DemoIOSTests: XCTestCase {
     func testAdd() {
